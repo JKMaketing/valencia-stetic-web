@@ -1,0 +1,27 @@
+<!--meta {"out":"servicios/index.html","path":"/servicios/","root":"../","a_serv":"aria-current=\"page\"","title":"Tratamientos y precios en Pereira · Valencia Stetic","desc":"Más de 90 tratamientos con precios en COP: limpiezas faciales, láser diodo, Botox, PRP, spa, masajes, reducción y post-operatorio en Pereira.","og":"limpieza-espuma.webp","scripts":"<script src=\"../assets/js/data.js\"></script><script src=\"../assets/js/cards.js\"></script><script src=\"../assets/js/servicios.js\"></script>","schema":"catalog"} -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="Migas de pan" style="font-size:.85rem;margin-bottom:.8rem"><a href="../">Inicio</a> › Tratamientos</nav>
+    <p class="eyebrow">Catálogo</p>
+    <h1 style="font-size:clamp(2rem,5vw,3.4rem)">Tratamientos pensados para ti</h1>
+    <p class="lead">Explora, compara y guarda lo que te interesa. Si no sabes por dónde empezar, <a href="../pre-diagnostico/">haz el pre-diagnóstico</a>: en 2 minutos te sugerimos opciones.</p>
+  </div>
+</section>
+<div class="tools">
+  <div class="wrap">
+    <label class="search"><svg class="ico" style="color:var(--blue)"><use href="#i-search"/></svg><span class="sr">Buscar tratamiento</span><input id="q" type="search" placeholder="Busca: limpieza, láser, masaje, manchas…" autocomplete="off"></label>
+    <div class="catpills" id="cats" role="group" aria-label="Filtrar por categoría"></div>
+  </div>
+</div>
+<section class="sec" style="padding-top:2rem">
+  <div class="wrap">
+    <p id="count" aria-live="polite" style="font-size:.9rem;margin-bottom:1rem"></p>
+    <div class="grid" id="grid">{{catalog_static}}</div>
+    <div class="empty" id="empty" hidden>
+      <h3>No encontramos ese tratamiento</h3>
+      <p>Cuéntanos qué buscas y una asesora te orienta por WhatsApp.</p>
+      <a class="btn wa" href="#" data-wa-msg="Hola Valencia Stetic, estoy buscando un tratamiento y necesito orientación." target="_blank" rel="noopener">Hablar con una asesora</a>
+    </div>
+    <div class="note" style="margin-top:2rem">Los precios están en pesos colombianos (COP) y pueden cambiar. Los valores que dependen de valoración (mesoterapia facial, sueroterapia, remoción de tatuajes, subcisión y algunas zonas de cera) te los confirma el equipo. Los tratamientos con láser, inyectables, ácidos o aparatología requieren revisión de contraindicaciones.</div>
+  </div>
+</section>

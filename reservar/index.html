@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-CO" class="no-js" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda tu cita · Valencia Stetic Pereira</title>
+<meta name="description" content="Elige tu tratamiento, día y hora preferidos y confirma tu cita por WhatsApp en menos de 2 minutos en Valencia Stetic, Pereira.">
+<link rel="canonical" href="https://jkmaketing.github.io/valencia-stetic-web/reservar/">
+<link rel="alternate" hreflang="es-CO" href="https://jkmaketing.github.io/valencia-stetic-web/reservar/">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#00B7E6">
+<meta name="author" content="Valencia Stetic">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Valencia Stetic">
+<meta property="og:title" content="Agenda tu cita · Valencia Stetic Pereira">
+<meta property="og:description" content="Elige tu tratamiento, día y hora preferidos y confirma tu cita por WhatsApp en menos de 2 minutos en Valencia Stetic, Pereira.">
+<meta property="og:url" content="https://jkmaketing.github.io/valencia-stetic-web/reservar/">
+<meta property="og:image" content="https://jkmaketing.github.io/valencia-stetic-web/assets/img/spa-facial.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="CO-RIS"><meta name="geo.placename" content="Pereira"><meta name="geo.position" content="4.8088651;-75.6854501"><meta name="ICBM" content="4.8088651, -75.6854501">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/favicon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://jkmaketing.github.io/valencia-stetic-web/"},{"@type":"ListItem","position":2,"name":"Agendar","item":"https://jkmaketing.github.io/valencia-stetic-web/reservar/"}]},{"@type":"WebPage","name":"Agenda tu cita","potentialAction":{"@type":"ReserveAction","target":"https://jkmaketing.github.io/valencia-stetic-web/reservar/"}}]}</script>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="topbar" id="topbar"><span class="hm">Pereira · Calle 8 #12-59 · </span><span id="openText">Atención con cita</span> · <a href="../reservar/">Agenda tu cita</a></div>
+<header class="site" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="Valencia Stetic, inicio"><img src="../assets/img/logo.png" alt="Valencia Stetic · Centro de cuidado facial y corporal" width="140" height="51"></a>
+    <ul id="menu">
+      <li><a href="../servicios/" >Tratamientos</a></li>
+      <li><a href="../pre-diagnostico/" >Pre-diagnóstico</a></li>
+      <li><a href="../#preguntas">Preguntas</a></li>
+      <li><a href="../#ubicacion">Ubicación</a></li>
+      <li class="cta-m"><a class="btn" href="../reservar/">Agendar mi cita</a></li>
+    </ul>
+    <a class="btn sm" href="../reservar/" aria-current="page">Agendar mi cita</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="Migas de pan" style="font-size:.85rem;margin-bottom:.8rem"><a href="../">Inicio</a> › Agendar</nav>
+    <p class="eyebrow">Agenda en 3 pasos</p>
+    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Reserva tu momento</h1>
+    <p class="lead">Elige lo que te interesa, tu día y hora preferidos. Una asesora te confirma por WhatsApp; si necesitas otro horario, lo ajustamos contigo.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:1.2rem">
+  <div class="wrap book" id="bookRoot">
+    <div id="flow">
+      <div class="panel" style="margin-bottom:1.2rem">
+        <h2>1 · ¿Qué te gustaría hacerte?</h2>
+        <label class="search" style="margin-bottom:.7rem"><svg class="ico" style="color:var(--blue)"><use href="#i-search"/></svg><span class="sr">Buscar</span><input id="bq" type="search" placeholder="Busca un tratamiento…" autocomplete="off"></label>
+        <div class="svc-picker" id="picker"></div>
+        <p style="font-size:.85rem;margin:.7rem 0 0">¿No sabes cuál elegir? <a href="../pre-diagnostico/">Haz el pre-diagnóstico</a>.</p>
+      </div>
+      <div class="panel" style="margin-bottom:1.2rem">
+        <h2>2 · ¿Cuándo te queda bien?</h2>
+        <div class="days" id="days" role="group" aria-label="Elige un día"></div>
+        <div id="slotsBox"><p style="font-size:.9rem">Elige un día para ver los horarios sugeridos.</p></div>
+      </div>
+      <form class="panel" id="form" novalidate>
+        <h2>3 · Tus datos para confirmar</h2>
+        <div class="field"><label for="nombre">¿Cómo te llamamos?</label><input id="nombre" name="nombre" autocomplete="given-name" required><span class="err" id="e-nombre"></span></div>
+        <div class="field"><label for="tel">Tu número de WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="3XX XXX XXXX" required><span class="err" id="e-tel"></span></div>
+        <div class="field"><label for="nota">¿Algo que debamos saber? (opcional)</label><textarea id="nota" rows="3" placeholder="Alergias, embarazo o lactancia, medicamentos, dudas…"></textarea></div>
+        <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;margin-bottom:1.2rem"><input type="checkbox" id="ok" style="width:20px;height:20px;accent-color:var(--blue);margin-top:.2rem"><span>Autorizo a Valencia Stetic a usar estos datos únicamente para gestionar mi cita y contactarme por WhatsApp.</span></label><span class="err" id="e-ok" style="display:block;color:#b3261e;font-size:.82rem;margin-top:-.8rem;margin-bottom:.8rem"></span>
+        <button class="btn wa" type="submit" id="send" style="width:100%">Confirmar por WhatsApp <svg class="ico fill"><use href="#i-wa"/></svg></button>
+        <p style="font-size:.82rem;margin:.8rem 0 0;text-align:center">Se abrirá WhatsApp con tu mensaje listo. Tu cita queda confirmada cuando la asesora te responda.</p>
+      </form>
+    </div>
+    <aside class="summary panel" aria-label="Resumen de tu cita">
+      <h2>Tu cita</h2>
+      <div id="sum"></div>
+    </aside>
+  </div>
+  <div class="wrap" id="doneBox" hidden></div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img src="../assets/img/logo.png" alt="Valencia Stetic" width="140" height="51" style="filter:brightness(0) invert(1);margin-bottom:1rem">
+        <p>Centro de cuidado facial y corporal en Pereira. Te acompañamos con calma, sin presión y con información clara en cada paso.</p>
+        <p><a href="https://www.instagram.com/valenciastetic/" rel="noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/valenciasteticpereira" rel="noopener" target="_blank">Facebook</a></p>
+      </div>
+      <div><h4>Explora</h4><ul>
+        <li><a href="../servicios/">Todos los tratamientos</a></li>
+        <li><a href="../pre-diagnostico/">Pre-diagnóstico gratis</a></li>
+        <li><a href="../reservar/">Agendar cita</a></li>
+        <li><a href="../#preguntas">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Categorías</h4><ul>
+        <li><a href="../servicios/#Faciales">Faciales</a></li>
+        <li><a href="../servicios/#Depilación láser diodo">Depilación láser</a></li>
+        <li><a href="../servicios/#Spa y masajes">Spa y masajes</a></li>
+        <li><a href="../servicios/#Cuerpo y postoperatorio">Cuerpo y post-operatorio</a></li></ul></div>
+      <div><h4>Visítanos</h4><address style="font-style:normal">Calle 8 #12-59<br>Pereira, Risaralda<br>Lun–Vie 8:00 a. m.–6:00 p. m.<br>Sáb 8:00 a. m.–3:00 p. m.<br><a href="tel:+573145301120">314 530 1120</a></address></div>
+    </div>
+    <div class="legal">© <span id="yr">2026</span> Valencia Stetic. La información de esta web es orientativa y no reemplaza una valoración presencial. Los resultados varían según cada persona; los tratamientos con láser, inyectables o aparatología requieren valoración previa y revisión de contraindicaciones. Precios en COP, sujetos a cambio y confirmación del equipo.</div>
+  </div>
+</footer>
+<div class="fab"><a href="https://wa.me/573145301120?text=Hola%20Valencia%20Stetic%2C%20quiero%20recibir%20orientaci%C3%B3n%20para%20agendar%20mi%20cita." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa><svg class="ico fill"><use href="#i-wa"/></svg></a></div>
+<div class="stickybar" id="sticky"><a class="btn ghost" href="../pre-diagnostico/">Pre-diagnóstico</a><a class="btn" href="../reservar/">Agendar cita</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 0 1 0 16.2 8 8 0 0 1-4.13-1.14l-.3-.18-3.1.89.9-3.02-.2-.31A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.5c-.2 0-.5.07-.75.35-.26.28-1 1-1 2.4 0 1.4 1.03 2.77 1.17 2.96.15.19 2.02 3.1 4.9 4.23 2.4.95 2.88.76 3.4.71.53-.05 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.2-.55-.34-.28-.14-1.7-.84-1.96-.94-.26-.1-.45-.14-.64.14-.19.29-.74.94-.9 1.13-.17.19-.33.21-.62.07-.28-.14-1.2-.44-2.28-1.4-.84-.75-1.41-1.68-1.58-1.96-.16-.29-.02-.44.12-.58.13-.13.29-.33.43-.5.14-.17.19-.29.28-.48.1-.19.05-.36-.02-.5-.07-.14-.63-1.56-.88-2.13-.23-.55-.47-.48-.64-.49z" stroke="none"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.1 2 3.5 2s2.5-.6 3.5-2M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M8 21l1.2-7L7 9.5c-.3-.9.3-1.5 1.2-1.5h7.6c.9 0 1.5.6 1.2 1.5L15 14l1 7"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l9-11.5h-6z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-5 15-12 15"/><path d="M5 19c2-5 5-8 9-10"/></symbol>
+<symbol id="i-bandage" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M10.5 10.5h.01M13.5 13.5h.01M10.5 13.5h.01M13.5 10.5h.01"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.2 6L12 17l-5.5 3.1 1.2-6L3.2 9.9l6.1-.8z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v4"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 9M8 16L20 7"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M12 9v11M3.5 13h17M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zm0 0c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></symbol>
+</defs></svg>
+
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/data.js"></script><script src="../assets/js/cards.js"></script><script src="../assets/js/reservar.js"></script>
+</body>
+</html>

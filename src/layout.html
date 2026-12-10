@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-CO" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{site}}{{path}}">
+<link rel="alternate" hreflang="es-CO" href="{{site}}{{path}}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#00B7E6">
+<meta name="author" content="Valencia Stetic">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Valencia Stetic">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{site}}{{path}}">
+<meta property="og:image" content="{{site}}/assets/img/{{og}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="CO-RIS"><meta name="geo.placename" content="Pereira"><meta name="geo.position" content="4.8088651;-75.6854501"><meta name="ICBM" content="4.8088651, -75.6854501">
+<link rel="icon" href="{{root}}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="{{root}}assets/img/favicon.png">
+<link rel="manifest" href="{{root}}site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{root}}assets/css/style.css">
+{{preload}}
+{{jsonld}}
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="topbar" id="topbar"><span class="hm">Pereira · Calle 8 #12-59 · </span><span id="openText">Atención con cita</span> · <a href="{{root}}reservar/">Agenda tu cita</a></div>
+<header class="site" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="{{root}}" aria-label="Valencia Stetic, inicio"><img src="{{root}}assets/img/logo.png" alt="Valencia Stetic · Centro de cuidado facial y corporal" width="140" height="51"></a>
+    <ul id="menu">
+      <li><a href="{{root}}servicios/" {{a_serv}}>Tratamientos</a></li>
+      <li><a href="{{root}}pre-diagnostico/" {{a_diag}}>Pre-diagnóstico</a></li>
+      <li><a href="{{root}}#preguntas">Preguntas</a></li>
+      <li><a href="{{root}}#ubicacion">Ubicación</a></li>
+      <li class="cta-m"><a class="btn" href="{{root}}reservar/">Agendar mi cita</a></li>
+    </ul>
+    <a class="btn sm" href="{{root}}reservar/" {{a_res}}>Agendar mi cita</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img src="{{root}}assets/img/logo.png" alt="Valencia Stetic" width="140" height="51" style="filter:brightness(0) invert(1);margin-bottom:1rem">
+        <p>Centro de cuidado facial y corporal en Pereira. Te acompañamos con calma, sin presión y con información clara en cada paso.</p>
+        <p><a href="https://www.instagram.com/valenciastetic/" rel="noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/valenciasteticpereira" rel="noopener" target="_blank">Facebook</a></p>
+      </div>
+      <div><h4>Explora</h4><ul>
+        <li><a href="{{root}}servicios/">Todos los tratamientos</a></li>
+        <li><a href="{{root}}pre-diagnostico/">Pre-diagnóstico gratis</a></li>
+        <li><a href="{{root}}reservar/">Agendar cita</a></li>
+        <li><a href="{{root}}#preguntas">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Categorías</h4><ul>
+        <li><a href="{{root}}servicios/#Faciales">Faciales</a></li>
+        <li><a href="{{root}}servicios/#Depilación láser diodo">Depilación láser</a></li>
+        <li><a href="{{root}}servicios/#Spa y masajes">Spa y masajes</a></li>
+        <li><a href="{{root}}servicios/#Cuerpo y postoperatorio">Cuerpo y post-operatorio</a></li></ul></div>
+      <div><h4>Visítanos</h4><address style="font-style:normal">Calle 8 #12-59<br>Pereira, Risaralda<br>Lun–Vie 8:00 a. m.–6:00 p. m.<br>Sáb 8:00 a. m.–3:00 p. m.<br><a href="tel:+573145301120">314 530 1120</a></address></div>
+    </div>
+    <div class="legal">© <span id="yr">2026</span> Valencia Stetic. La información de esta web es orientativa y no reemplaza una valoración presencial. Los resultados varían según cada persona; los tratamientos con láser, inyectables o aparatología requieren valoración previa y revisión de contraindicaciones. Precios en COP, sujetos a cambio y confirmación del equipo.</div>
+  </div>
+</footer>
+<div class="fab"><a href="https://wa.me/573145301120?text=Hola%20Valencia%20Stetic%2C%20quiero%20recibir%20orientaci%C3%B3n%20para%20agendar%20mi%20cita." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa><svg class="ico fill"><use href="#i-wa"/></svg></a></div>
+<div class="stickybar" id="sticky"><a class="btn ghost" href="{{root}}pre-diagnostico/">Pre-diagnóstico</a><a class="btn" href="{{root}}reservar/">Agendar cita</a></div>
+{{sprite}}
+<script src="{{root}}assets/js/app.js"></script>
+{{scripts}}
+</body>
+</html>
