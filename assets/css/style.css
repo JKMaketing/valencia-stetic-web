@@ -228,12 +228,6 @@ footer.site h4{color:#fff;font-size:1rem}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .no-js .rv{opacity:1;transform:none}
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--white);padding:.9rem 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{display:flex;gap:2.2rem;width:max-content;animation:mq 38s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.marquee span{display:inline-flex;align-items:center;gap:.6rem;font-weight:500;color:var(--deep);white-space:nowrap}
-.marquee span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
-@keyframes mq{to{transform:translateX(-50%)}}
 .curve{display:block;width:100%;height:clamp(40px,6vw,90px);margin-bottom:-1px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 

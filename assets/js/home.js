@@ -26,8 +26,6 @@
   $('#featured').innerHTML = ['facial', 'limpieza_luxury', 'hollywood_peel', 'prp', 'laser', 'masaje', 'spa_capilar', 'lifting', 'reductor_intensivo', 'botox_1zona'].map(VS.byId).filter(Boolean).map(s => VS.card(s, root)).join('');
   VS.reveal();
 
-  const names = ['Limpieza facial', 'Hydrafacial', 'Depilación láser diodo', 'Masaje relajante', 'Spa capilar coreano', 'Lifting de pestañas', 'Hollywood Peel', 'Plasma rico en plaquetas', 'Dermapen', 'Post-operatorio', 'Micropigmentación de cejas', 'Terapia Gold en pareja', 'Tensamax', 'Sueroterapia'];
-  const m = $('#mq'); m.innerHTML = [...names, ...names].map(n => `<span>${n}</span>`).join('');
 
   // Aniversario: solo se muestra mientras esté vigente
   const promos = S.filter(s => s.c === 'Aniversario' && VS.vigente(s));
