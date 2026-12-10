@@ -59,7 +59,7 @@
     <div id="flow">
       <ol class="steps-bar" id="stepsBar" aria-label="Progreso"><li class="on"><b>1</b> Tratamiento</li><li><b>2</b> Día y hora</li><li><b>3</b> Tus datos</li></ol>
 
-      <div class="panel step" id="st1">
+      <div class="panel rstep" id="st1">
         <h2>¿Qué te gustaría hacerte?</h2>
         <label class="search" style="margin-bottom:.7rem"><svg class="ico" style="color:var(--blue)"><use href="#i-search"/></svg><span class="sr">Buscar</span><input id="bq" type="search" placeholder="Busca un tratamiento…" autocomplete="off"></label>
         <div class="svc-picker" id="picker"></div>
@@ -68,7 +68,7 @@
         <span class="err" id="e-sel" style="display:block;color:#b3261e;font-size:.85rem;margin-top:.5rem"></span>
       </div>
 
-      <div class="panel step" id="st2" hidden>
+      <div class="panel rstep" id="st2" hidden>
         <button class="back" type="button" data-back="1">← Cambiar tratamiento</button>
         <h2>¿Cuándo te queda bien?</h2>
         <p class="live" id="liveNote"></p>
@@ -76,7 +76,7 @@
         <div id="slotsBox"><p style="font-size:.9rem">Elige un día para ver los horarios.</p></div>
       </div>
 
-      <form class="panel step" id="form" novalidate hidden>
+      <form class="panel rstep" id="form" novalidate hidden>
         <button class="back" type="button" data-back="2">← Cambiar día u hora</button>
         <h2>Último paso: tus datos</h2>
         <div class="chosen" id="chosen"></div>
