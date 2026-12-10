@@ -337,3 +337,33 @@ dialog.modal[open]{animation:pop .45s var(--ease);display:flex;flex-direction:co
 .cart span{white-space:nowrap}
 .cart{font-size:.9rem}
 .modal .mh img{object-position:center 28%}
+
+/* Foto de equipo en portada */
+.hero-art .blob img{object-position:center 28%;transform:none}
+/* Carruseles tipo slide: sin barra visible */
+.rail{scrollbar-width:none;-ms-overflow-style:none;scroll-padding-inline:1rem;overscroll-behavior-x:contain;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-stop:always}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.catpills::-webkit-scrollbar,.days::-webkit-scrollbar{display:none}
+.days{scrollbar-width:none}
+.dots{display:flex;gap:.4rem;justify-content:center;margin:.2rem 0 1.2rem}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--mute);opacity:.5;transition:.35s var(--ease)}
+.dots i.on{width:26px;background:var(--blue);opacity:1}
+
+/* Reserva en pasos */
+.page-hero.compact{padding-block:1.6rem 1rem}
+.steps-bar{list-style:none;display:flex;gap:.5rem;padding:0;margin:0 0 1rem;font-size:.85rem}
+.steps-bar li{flex:1;padding:.55rem .7rem;border-radius:999px;background:var(--soft,#eef8fc);color:var(--mute,#4A4A4A);display:flex;gap:.45rem;align-items:center;justify-content:center;transition:.3s}
+.steps-bar li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;font-size:.78rem}
+.steps-bar li.on{background:var(--blue);color:#06303d;font-weight:600}
+.steps-bar li.ok{background:#d9f3fb;color:#06303d}
+.step[hidden]{display:none}
+.back{background:none;border:0;color:#007A9E;font:inherit;font-size:.88rem;cursor:pointer;padding:0;margin-bottom:.6rem}
+.live{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;margin:.1rem 0 .9rem;padding:.35rem .8rem;border-radius:999px;background:#e9f9ef;color:#0b5d2a}
+.live.off{background:#fff6e0;color:#7a5200}
+.live i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.chosen{background:var(--soft,#eef8fc);padding:.8rem 1rem;border-radius:16px;font-size:.92rem;margin-bottom:1rem}
+.more summary{cursor:pointer;color:#007A9E;font-size:.9rem}
+.slots.loading{opacity:.5}

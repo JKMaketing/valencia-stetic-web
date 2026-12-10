@@ -10,11 +10,11 @@ const foto = (s) => {
   const id = s.id, c = s.categoria;
   const map = {
     facial:'limpieza-espuma', limpieza_luxury:'limpieza-real', porcelanizacion:'limpieza-real-2', hollywood_peel:'laser-hollywood',
-    peeling_quimico:'facial-aparatologia', dermapen:'dermapen-set', prp:'prp-tubos', nctf:'prp-kit', mesoterapia:'prp-kit',
-    tensamax_facial:'facial-calma', radiofrecuencia_fraccionada:'radiofrecuencia', botox_1zona:'retrato-piel', botox_tercio:'retrato-piel',
-    acido_hialuronico:'retrato-sonrisa', spa_capilar:'spa-toalla', masaje:'masaje-piedras', masaje_basico:'piedras-calientes',
+    peeling_quimico:'ig-facial-mascarilla', dermapen:'dermapen-set', prp:'prp-tubos', nctf:'prp-kit', mesoterapia:'prp-kit',
+    tensamax_facial:'limpieza-real', radiofrecuencia_fraccionada:'radiofrecuencia', botox_1zona:'prp-kit', botox_tercio:'prp-kit',
+    acido_hialuronico:'dermapen-set', spa_capilar:'ig-facial-masaje', masaje:'masaje-piedras', masaje_basico:'piedras-calientes',
     masaje_terapeutico:'masaje-piedras', terapia_gold:'piedras-calientes', terapia_gold_pareja:'piedras-calientes',
-    plan_cumpleanos:'masaje-piedras', spa_ninas:'spa-facial', micropigmentacion:'cejas', laminado_cejas:'cejas', depilacion_cejas:'cejas',
+    plan_cumpleanos:'masaje-piedras', spa_ninas:'masaje-piedras', micropigmentacion:'cejas', laminado_cejas:'cejas', depilacion_cejas:'cejas',
     sombreado_cejas:'cejas', cejas:'cejas', extension_pestanas:'pestanas', lifting:'pestanas', maderoterapia:'maderoterapia',
     reductor_intensivo:'maderoterapia', gluteos_acero:'corporal-aparatologia', celulitis_pefe:'corporal-aparatologia',
     postop:'corporal-electro', postop20:'corporal-electro', body_detox:'maderoterapia', body_detox_10:'maderoterapia',
@@ -23,11 +23,11 @@ const foto = (s) => {
   if (map[id]) return map[id];
   if (id.startsWith('co2_')) return 'laser-hollywood';
   if (id.startsWith('laser_') || id==='laser') return 'laser-especialista';
-  if (id.startsWith('cera_')) return 'spa-facial';
+  if (id.startsWith('cera_')) return 'laser-especialista';
   if (id.startsWith('zona_negris')) return 'laser-hollywood';
   if (id.startsWith('cauter') || id==='tatuajes') return 'laser-equipo';
   if (c==='Cuerpo y postoperatorio') return 'corporal-aparatologia';
-  return 'facial-calma';
+  return 'limpieza-real';
 };
 const clean = (v) => (v == null || v === '' ? undefined : v);
 const servicios = j.servicios.filter(s => s.activo !== false).map(s => {

@@ -68,6 +68,15 @@
   $$('[data-rail]').forEach(w => {
     const r = $('.rail', w);
     $$('[data-dir]', w).forEach(b => b.addEventListener('click', () => r.scrollBy({ left: +b.dataset.dir * (r.clientWidth * .8), behavior: 'smooth' })));
+    // Arrastrar con mouse (slide) + puntos indicadores
+    let down = false, sx = 0, sl = 0, moved = false;
+    r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = r.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; r.classList.add('drag'); } r.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; r.classList.remove('drag'); });
+    r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    const dots = document.createElement('div'); dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true'); r.after(dots);
+    const upd = () => { const n = r.children.length; if (!n) return; const max = r.scrollWidth - r.clientWidth, k = Math.min(n, 6); dots.innerHTML = Array.from({ length: k }, (_, i) => `<i class="${i === Math.round((max ? r.scrollLeft / max : 0) * (k - 1)) ? 'on' : ''}"></i>`).join(''); };
+    r.addEventListener('scroll', upd, { passive: true }); new MutationObserver(upd).observe(r, { childList: true }); upd();
   });
 
   // Enlaces WA con mensaje

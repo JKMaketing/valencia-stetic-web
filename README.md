@@ -23,3 +23,17 @@ SITE_URL=https://tu-dominio.com node web-nueva/build/build.mjs   # al publicar
 7. Fotos: permiso de uso de imagen de clientas (limpieza-real*.webp) y origen de los retratos `retrato-*`/`facial-*` (parecen generados con IA; indicarlo o reemplazar por fotos propias).
 8. Reseñas: copiadas de Google (leídas 6-nov-2026). Revisar vigencia.
 9. Promoción de aniversario: aparece sola y se oculta tras el 15-dic-2026.
+
+## Agenda 24/7 conectada (activar)
+
+La página `/reservar/` ya sabe hablar con `sistema-agendamiento` (agenda real, cupos por recurso, confirmación automática por WhatsApp, recordatorios). Para activarla:
+
+1. Desplegar `sistema-agendamiento` con el `Dockerfile` (Render/Railway/Fly) con volumen persistente en `/data`.
+2. En el servidor definir `CORS_ORIGINS=https://jkmaketing.github.io` (y el dominio final de la web nueva), `PUBLIC_URL`, `PANEL_PASSWORD`, `SESSION_SECRET`, `SIMULADOR=0` y las credenciales de WhatsApp Cloud API.
+3. En `assets/js/config.js` poner `window.VS_API = "https://TU-SERVIDOR"` y reconstruir/publicar.
+
+Sin `VS_API` la web funciona en modo respaldo: horarios sugeridos según el horario del centro y mensaje prellenado a WhatsApp.
+Probado en local (simulación): horarios libres en vivo, reserva, cupo ocupado desaparece de la lista y la doble reserva se rechaza (409).
+
+## Imágenes
+Se retiraron las imágenes generadas por IA. Fotos reales del Instagram @valenciastetic (solo las públicas del perfil): `ig-facial-mascarilla`, `ig-facial-masaje`. Las Stories destacadas piden iniciar sesión; si el equipo comparte originales de alta resolución, se reemplazan.

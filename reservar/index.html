@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agenda tu cita · Valencia Stetic Pereira</title>
-<meta name="description" content="Elige tu tratamiento, día y hora preferidos y confirma tu cita por WhatsApp en menos de 2 minutos en Valencia Stetic, Pereira.">
+<meta name="description" content="Agenda tu cita en Valencia Stetic Pereira en 3 pasos: elige tu tratamiento, mira los horarios disponibles y confirma. Disponible 24/7.">
 <link rel="canonical" href="https://jkmaketing.github.io/valencia-stetic-web/reservar/">
 <link rel="alternate" hreflang="es-CO" href="https://jkmaketing.github.io/valencia-stetic-web/reservar/">
 <meta name="robots" content="noindex,nofollow">
@@ -14,9 +14,9 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Valencia Stetic">
 <meta property="og:title" content="Agenda tu cita · Valencia Stetic Pereira">
-<meta property="og:description" content="Elige tu tratamiento, día y hora preferidos y confirma tu cita por WhatsApp en menos de 2 minutos en Valencia Stetic, Pereira.">
+<meta property="og:description" content="Agenda tu cita en Valencia Stetic Pereira en 3 pasos: elige tu tratamiento, mira los horarios disponibles y confirma. Disponible 24/7.">
 <meta property="og:url" content="https://jkmaketing.github.io/valencia-stetic-web/reservar/">
-<meta property="og:image" content="https://jkmaketing.github.io/valencia-stetic-web/assets/img/spa-facial.webp">
+<meta property="og:image" content="https://jkmaketing.github.io/valencia-stetic-web/assets/img/equipo.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="CO-RIS"><meta name="geo.placename" content="Pereira"><meta name="geo.position" content="4.8088651;-75.6854501"><meta name="ICBM" content="4.8088651, -75.6854501">
 <link rel="icon" href="../assets/img/favicon.png">
@@ -47,36 +47,46 @@
   </div>
 </header>
 <main id="main">
-<section class="page-hero">
+<section class="page-hero compact">
   <div class="wrap">
-    <nav aria-label="Migas de pan" style="font-size:.85rem;margin-bottom:.8rem"><a href="../">Inicio</a> › Agendar</nav>
-    <p class="eyebrow">Agenda en 3 pasos</p>
-    <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Reserva tu momento</h1>
-    <p class="lead">Elige lo que te interesa, tu día y hora preferidos. Una asesora te confirma por WhatsApp; si necesitas otro horario, lo ajustamos contigo.</p>
+    <nav aria-label="Migas de pan" style="font-size:.85rem;margin-bottom:.6rem"><a href="../">Inicio</a> › Agendar</nav>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.8rem)">Agenda tu cita, a cualquier hora</h1>
+    <p class="lead" id="modeLead">Elige tu tratamiento, mira los horarios y listo. Tu cita se confirma en un minuto.</p>
   </div>
 </section>
-<section class="sec" style="padding-top:1.2rem">
+<section class="sec" style="padding-top:1rem">
   <div class="wrap book" id="bookRoot">
     <div id="flow">
-      <div class="panel" style="margin-bottom:1.2rem">
-        <h2>1 · ¿Qué te gustaría hacerte?</h2>
+      <ol class="steps-bar" id="stepsBar" aria-label="Progreso"><li class="on"><b>1</b> Tratamiento</li><li><b>2</b> Día y hora</li><li><b>3</b> Tus datos</li></ol>
+
+      <div class="panel step" id="st1">
+        <h2>¿Qué te gustaría hacerte?</h2>
         <label class="search" style="margin-bottom:.7rem"><svg class="ico" style="color:var(--blue)"><use href="#i-search"/></svg><span class="sr">Buscar</span><input id="bq" type="search" placeholder="Busca un tratamiento…" autocomplete="off"></label>
         <div class="svc-picker" id="picker"></div>
-        <p style="font-size:.85rem;margin:.7rem 0 0">¿No sabes cuál elegir? <a href="../pre-diagnostico/">Haz el pre-diagnóstico</a>.</p>
+        <p style="font-size:.85rem;margin:.7rem 0 1rem">¿No sabes cuál elegir? <a href="../pre-diagnostico/">Haz el pre-diagnóstico</a>.</p>
+        <button class="btn" type="button" id="go2" style="width:100%">Ver horarios disponibles <svg class="ico"><use href="#i-arrow"/></svg></button>
+        <span class="err" id="e-sel" style="display:block;color:#b3261e;font-size:.85rem;margin-top:.5rem"></span>
       </div>
-      <div class="panel" style="margin-bottom:1.2rem">
-        <h2>2 · ¿Cuándo te queda bien?</h2>
+
+      <div class="panel step" id="st2" hidden>
+        <button class="back" type="button" data-back="1">← Cambiar tratamiento</button>
+        <h2>¿Cuándo te queda bien?</h2>
+        <p class="live" id="liveNote"></p>
         <div class="days" id="days" role="group" aria-label="Elige un día"></div>
-        <div id="slotsBox"><p style="font-size:.9rem">Elige un día para ver los horarios sugeridos.</p></div>
+        <div id="slotsBox"><p style="font-size:.9rem">Elige un día para ver los horarios.</p></div>
       </div>
-      <form class="panel" id="form" novalidate>
-        <h2>3 · Tus datos para confirmar</h2>
-        <div class="field"><label for="nombre">¿Cómo te llamamos?</label><input id="nombre" name="nombre" autocomplete="given-name" required><span class="err" id="e-nombre"></span></div>
+
+      <form class="panel step" id="form" novalidate hidden>
+        <button class="back" type="button" data-back="2">← Cambiar día u hora</button>
+        <h2>Último paso: tus datos</h2>
+        <div class="chosen" id="chosen"></div>
+        <div class="field"><label for="nombre">¿Cómo te llamamos?</label><input id="nombre" name="nombre" autocomplete="name" required><span class="err" id="e-nombre"></span></div>
         <div class="field"><label for="tel">Tu número de WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="3XX XXX XXXX" required><span class="err" id="e-tel"></span></div>
-        <div class="field"><label for="nota">¿Algo que debamos saber? (opcional)</label><textarea id="nota" rows="3" placeholder="Alergias, embarazo o lactancia, medicamentos, dudas…"></textarea></div>
-        <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;margin-bottom:1.2rem"><input type="checkbox" id="ok" style="width:20px;height:20px;accent-color:var(--blue);margin-top:.2rem"><span>Autorizo a Valencia Stetic a usar estos datos únicamente para gestionar mi cita y contactarme por WhatsApp.</span></label><span class="err" id="e-ok" style="display:block;color:#b3261e;font-size:.82rem;margin-top:-.8rem;margin-bottom:.8rem"></span>
-        <button class="btn wa" type="submit" id="send" style="width:100%">Confirmar por WhatsApp <svg class="ico fill"><use href="#i-wa"/></svg></button>
-        <p style="font-size:.82rem;margin:.8rem 0 0;text-align:center">Se abrirá WhatsApp con tu mensaje listo. Tu cita queda confirmada cuando la asesora te responda.</p>
+        <details class="more"><summary>+ Añadir una nota (alergias, embarazo, dudas…)</summary><div class="field" style="margin-top:.6rem"><textarea id="nota" rows="3" aria-label="Nota opcional" placeholder="Alergias, embarazo o lactancia, medicamentos, dudas…"></textarea></div></details>
+        <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;margin:1rem 0 1.2rem"><input type="checkbox" id="ok" style="width:20px;height:20px;accent-color:var(--blue);margin-top:.2rem"><span>Autorizo a Valencia Stetic a usar estos datos únicamente para gestionar mi cita y contactarme por WhatsApp.</span></label><span class="err" id="e-ok" style="display:block;color:#b3261e;font-size:.82rem;margin-top:-.8rem;margin-bottom:.8rem"></span>
+        <button class="btn wa" type="submit" id="send" style="width:100%"><span id="sendTxt">Confirmar mi cita</span> <svg class="ico fill"><use href="#i-wa"/></svg></button>
+        <p style="font-size:.82rem;margin:.8rem 0 0;text-align:center" id="sendNote"></p>
+        <span class="err" id="e-form" style="display:block;color:#b3261e;font-size:.88rem;margin-top:.6rem;text-align:center"></span>
       </form>
     </div>
     <aside class="summary panel" aria-label="Resumen de tu cita">
@@ -146,6 +156,6 @@
 </defs></svg>
 
 <script src="../assets/js/app.js"></script>
-<script src="../assets/js/data.js"></script><script src="../assets/js/cards.js"></script><script src="../assets/js/reservar.js"></script>
+<script src="../assets/js/config.js"></script><script src="../assets/js/data.js"></script><script src="../assets/js/cards.js"></script><script src="../assets/js/reservar.js"></script>
 </body>
 </html>
