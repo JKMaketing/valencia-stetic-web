@@ -1,0 +1,49 @@
+<section class="page-hero compact">
+  <div class="wrap">
+    <nav aria-label="Migas de pan" style="font-size:.85rem;margin-bottom:.6rem"><a href="[[U:/]]">[[T:reservar.a.42df5a]]</a> › Agendar</nav>
+    <h1 style="font-size:clamp(1.8rem,4.5vw,2.8rem)">[[T:reservar.h1.aa10b0]]</h1>
+    <p class="lead" id="modeLead">[[T:reservar.p.89f706]]</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:1rem">
+  <div class="wrap book" id="bookRoot">
+    <div id="flow">
+      <ol class="steps-bar" id="stepsBar" aria-label="Progreso"><li class="on">[[T:reservar.li.3cee81]]</li><li>[[T:reservar.li.385770]]</li><li>[[T:reservar.li.7f826b]]</li></ol>
+
+      <div class="panel rstep" id="st1">
+        <h2>[[T:reservar.h2.484493]]</h2>
+        <label class="search" style="margin-bottom:.7rem"><svg class="ico" style="color:var(--blue)"><use href="#i-search" /></svg><span class="sr">[[T:reservar.span.2bfbec]]</span><input id="bq" type="search" placeholder="Busca un tratamiento…" autocomplete="off"></label>
+        <div class="svc-picker" id="picker"></div>
+        <p style="font-size:.85rem;margin:.7rem 0 1rem">[[T:reservar.p.e306a6]]</p>
+        <button class="btn" type="button" id="go2" style="width:100%">[[T:reservar.button.050e96]]</button>
+        <span class="err" id="e-sel" style="display:block;color:#b3261e;font-size:.85rem;margin-top:.5rem"></span>
+      </div>
+
+      <div class="panel rstep" id="st2" hidden>
+        <button class="back" type="button" data-back="1">[[T:reservar.button.40a9e4]]</button>
+        <h2>[[T:reservar.h2.7a67fd]]</h2>
+        <p class="live" id="liveNote"></p>
+        <div class="days" id="days" role="group" aria-label="Elige un día"></div>
+        <div id="slotsBox"><p style="font-size:.9rem">[[T:reservar.p.464520]]</p></div>
+      </div>
+
+      <form class="panel rstep" id="form" novalidate hidden>
+        <button class="back" type="button" data-back="2">[[T:reservar.button.67144e]]</button>
+        <h2>[[T:reservar.h2.50a883]]</h2>
+        <div class="chosen" id="chosen"></div>
+        <div class="field"><label for="nombre">[[T:reservar.label.c05b2d]]</label><input id="nombre" name="nombre" autocomplete="name" required><span class="err" id="e-nombre"></span></div>
+        <div class="field"><label for="tel">[[T:reservar.label.7aea5c]]</label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="3XX XXX XXXX" required><span class="err" id="e-tel"></span></div>
+        <details class="more"><summary>[[T:reservar.summary.7502b4]]</summary><div class="field" style="margin-top:.6rem"><textarea id="nota" rows="3" aria-label="Nota opcional" placeholder="Alergias, embarazo o lactancia, medicamentos, dudas…"></textarea></div></details>
+        <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;margin:1rem 0 1.2rem"><input type="checkbox" id="ok" style="width:20px;height:20px;accent-color:var(--blue);margin-top:.2rem"><span>[[T:reservar.span.6cabbf]]</span></label><span class="err" id="e-ok" style="display:block;color:#b3261e;font-size:.82rem;margin-top:-.8rem;margin-bottom:.8rem"></span>
+        <button class="btn wa" type="submit" id="send" style="width:100%"><span id="sendTxt">[[T:reservar.span.05d191]]</span> <svg class="ico fill"><use href="#i-wa" /></svg></button>
+        <p style="font-size:.82rem;margin:.8rem 0 0;text-align:center" id="sendNote"></p>
+        <span class="err" id="e-form" style="display:block;color:#b3261e;font-size:.88rem;margin-top:.6rem;text-align:center"></span>
+      </form>
+    </div>
+    <aside class="summary panel" aria-label="Resumen de tu cita">
+      <h2>[[T:reservar.h2.429944]]</h2>
+      <div id="sum"></div>
+    </aside>
+  </div>
+  <div class="wrap" id="doneBox" hidden></div>
+</section>

@@ -1,0 +1,4 @@
+/* Ajustes para WordPress */
+.admin-bar header.site{top:32px}
+@media (max-width:782px){.admin-bar header.site{top:46px}}
+.wp-site-blocks,.entry-content{max-width:none}

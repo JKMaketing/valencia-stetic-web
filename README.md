@@ -37,3 +37,17 @@ Probado en local (simulación): horarios libres en vivo, reserva, cupo ocupado d
 
 ## Imágenes
 Se retiraron las imágenes generadas por IA. Fotos reales del Instagram @valenciastetic (solo las públicas del perfil): `ig-facial-mascarilla`, `ig-facial-masaje`. Las Stories destacadas piden iniciar sesión; si el equipo comparte originales de alta resolución, se reemplazan.
+
+## WordPress (tema editable)
+
+El tema `valencia-stetic` se genera desde las páginas ya compiladas:
+
+```
+SITE_URL=https://esteticavalenciastetic.com node build/build.mjs   # compila con el dominio real
+node build/build-wp.mjs                                            # genera wp/valencia-stetic (copia wp/theme-src)
+SITE_URL=https://jkmaketing.github.io/valencia-stetic-web PREVIEW=1 node build/build.mjs  # restaura el preview
+```
+
+Luego comprimir `wp/valencia-stetic/` en un ZIP (rutas con `/`) y subirlo en Apariencia → Temas → Añadir.
+Al activarlo crea las 4 páginas, la portada estática, el rol «Equipo Valencia Stetic» y los permalinks.
+El equipo edita desde **Contenido del sitio** (textos e imágenes por página, servicios y precios, ajustes de WhatsApp y agenda).

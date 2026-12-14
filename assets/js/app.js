@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const VS = window.VS = {
-    wa: '573145301120',            // WhatsApp de atención (confirmar que es la línea con WhatsApp)
+    wa: (window.VS_CFG && window.VS_CFG.wa) || '573145301120',            // WhatsApp de atención (confirmar que es la línea con WhatsApp)
     nombre: 'Valencia Stetic',
     direccion: 'Calle 8 #12-59, Pereira',
     horario: { 0: null, 1: ['08:00', '18:00'], 2: ['08:00', '18:00'], 3: ['08:00', '18:00'], 4: ['08:00', '18:00'], 5: ['08:00', '18:00'], 6: ['08:00', '15:00'] },
@@ -18,7 +18,7 @@
   VS.icon = (n, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   VS.dur = s => s.mt ? (s.mt.length > 28 ? mins(s.m) : s.mt) : mins(s.m);
   function mins(m) { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : `${h} h`) : `${m} min`; }
-  VS.img = (f, root) => `${root || ''}assets/img/${f}.webp`;
+  VS.img = (f, root) => /^(https?:)?\/\//.test(f) ? f : `${window.VS_ASSETS || ((root || '') + 'assets/')}img/${f}.webp`;
   VS.vigente = s => !s.vig || new Date(s.vig + 'T23:59:59-05:00') >= new Date();
   VS.root = document.documentElement.dataset.root || '';
 
