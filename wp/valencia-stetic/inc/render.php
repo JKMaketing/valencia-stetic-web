@@ -92,6 +92,24 @@ function vs_current_page() {
     return $cur;
 }
 
+
+/* Imágenes subidas: usa un tamaño razonable en vez del original pesado */
+function vs_img_small($url, $size = 'medium_large') {
+    if (!is_string($url) || $url === '' || strpos($url, '/wp-content/uploads/') === false) return $url;
+    $map = get_transient('vs_imgmap');
+    if (!is_array($map)) $map = [];
+    $k = $size . '|' . $url;
+    if (!isset($map[$k])) {
+        $clean = preg_replace('/-scaled(\.[a-z]+)$/i', '$1', $url);
+        $id = attachment_url_to_postid($url);
+        if (!$id && $clean !== $url) $id = attachment_url_to_postid($clean);
+        $small = $id ? wp_get_attachment_image_url($id, $size) : '';
+        $map[$k] = $small ? $small : $url;
+        set_transient('vs_imgmap', $map, 12 * HOUR_IN_SECONDS);
+    }
+    return $map[$k];
+}
+
 /* ───────── Servicios ───────── */
 function vs_services() {
     static $s = null;
@@ -107,6 +125,7 @@ function vs_services() {
             $o = $ov[$id];
             if (!empty($o['hide'])) continue;
             foreach (['n', 'd', 'f'] as $k) if (isset($o[$k]) && $o[$k] !== '') $x[$k] = $o[$k];
+            if (isset($x['f']) && strpos($x['f'], 'http') === 0) $x['f'] = vs_img_small($x['f'], 'medium_large');
             foreach (['p', 'm'] as $k) if (isset($o[$k]) && $o[$k] !== '') $x[$k] = (int) $o[$k];
         }
         $s[] = $x;
@@ -151,7 +170,7 @@ function vs_token($m) {
         case 'X': return esc_attr(vs_val($a));
         case 'I':
             $c = vs_content();
-            return esc_url(!empty($c[$a]) ? $c[$a] : VS_URI . '/assets/' . $b);
+            return esc_url(!empty($c[$a]) ? vs_img_small($c[$a], 'large') : VS_URI . '/assets/' . $b);
         case 'U': return esc_url(home_url($a));
         case 'A': return esc_url(VS_URI . '/assets/' . $a);
         case 'WA': return esc_attr(vs_cfg('wa'));
@@ -198,6 +217,8 @@ add_action('wp_head', function () {
         $json = str_replace('[[SITE]]', $site, $raw);
         $d = json_decode($json, true);
         if (!is_array($d)) continue;
+        if (isset($d['@graph'])) foreach ($d['@graph'] as $gi => $gn) unset($d['@graph'][$gi]['aggregateRating']);
+        unset($d['aggregateRating']);
         if ($p === 'home' && isset($d['@graph']) && !empty($m['faq'])) {
             foreach ($d['@graph'] as $i => $node) {
                 if (isset($node['@type']) && $node['@type'] === 'FAQPage') {

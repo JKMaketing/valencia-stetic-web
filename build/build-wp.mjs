@@ -155,6 +155,8 @@ const PAGES = [
   { id: 'servicios', file: 'servicios/index.html', root: '../', slug: 'servicios', path: '/servicios/', name: 'Tratamientos', nav: 'serv' },
   { id: 'diagnostico', file: 'pre-diagnostico/index.html', root: '../', slug: 'pre-diagnostico', path: '/pre-diagnostico/', name: 'Pre-diagnóstico', nav: 'diag' },
   { id: 'reservar', file: 'reservar/index.html', root: '../', slug: 'reservar', path: '/reservar/', name: 'Agendar cita', nav: 'res' },
+  { id: 'privacidad', file: 'politica-de-privacidad/index.html', root: '../', slug: 'politica-de-privacidad', path: '/politica-de-privacidad/', name: 'Privacidad', nav: '' },
+  { id: 'terminos', file: 'terminos-y-condiciones/index.html', root: '../', slug: 'terminos-y-condiciones', path: '/terminos-y-condiciones/', name: 'Términos', nav: '' },
 ];
 const map = { pages: {}, site: { fields: [] }, faq: [] };
 const siteTok = s => s.split(SITE).join('[[SITE]]');

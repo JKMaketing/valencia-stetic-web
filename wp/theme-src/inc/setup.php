@@ -54,3 +54,12 @@ add_action('after_switch_theme', function () {
 });
 
 add_action('admin_init', 'vs_ensure_roles');
+
+/* Páginas nuevas del tema (legales): se crean una sola vez al actualizar */
+add_action('admin_init', function () {
+    if (get_option('vs_pages_v') !== '2') {
+        vs_ensure_pages();
+        update_option('vs_pages_v', '2');
+        flush_rewrite_rules();
+    }
+});

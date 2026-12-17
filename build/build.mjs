@@ -38,7 +38,6 @@ const biz = {
   address: { '@type': 'PostalAddress', streetAddress: 'Calle 8 #12-59', addressLocality: 'Pereira', addressRegion: 'Risaralda', addressCountry: 'CO' },
   geo: { '@type': 'GeoCoordinates', latitude: 4.8088651, longitude: -75.6854501 }, areaServed: { '@type': 'City', name: 'Pereira' },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' }, { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '15:00' }],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '145', bestRating: '5' },
   sameAs: ['https://www.instagram.com/valenciastetic/', 'https://www.facebook.com/valenciasteticpereira', 'https://www.google.com/maps/place/Valencia+Stetic/@4.8088651,-75.6854501,17z'],
   potentialAction: { '@type': 'ReserveAction', target: SITE + '/reservar/', name: 'Agendar cita' }
 };
@@ -56,6 +55,7 @@ const schemas = {
     }))
   }],
   quiz: [crumbs([['Inicio', '/'], ['Pre-diagnóstico', '/pre-diagnostico/']]), { '@type': 'WebPage', name: 'Pre-diagnóstico estético gratis', isPartOf: { '@id': SITE + '/#web' }, about: { '@id': SITE + '/#negocio' } }],
+  legal: [{ '@type': 'WebPage', name: 'Información legal', isPartOf: { '@id': SITE + '/#web' } }],
   book: [crumbs([['Inicio', '/'], ['Agendar', '/reservar/']]), { '@type': 'WebPage', name: 'Agenda tu cita', potentialAction: { '@type': 'ReserveAction', target: SITE + '/reservar/' } }]
 };
 const staticCatalog = Object.values(S.filter(s => !s.vig).reduce((o, s) => ((o[s.c] ??= { c: s.c, l: [] }).l.push(s), o), {}))
