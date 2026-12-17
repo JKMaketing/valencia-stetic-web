@@ -340,8 +340,8 @@ dialog.modal[open]{animation:pop .45s var(--ease);display:flex;flex-direction:co
 .cart.show{transition:transform .5s var(--ease),visibility 0s}
 @media(max-width:700px){
   .hero-art{aspect-ratio:auto;max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-  .hero-art .blob{position:relative;inset:auto;grid-column:1/-1;aspect-ratio:4/5;animation:none;border-radius:38% 38% 30% 30%/26% 26% 20% 20%}
-  .hero-art .blob img{object-position:center 22%}
+  .hero-art .blob{position:relative;inset:auto;grid-column:1/-1;aspect-ratio:4/5;animation:none;border-radius:28px}
+  .hero-art .blob img{object-position:center top}
   .hero-art .chip{position:static;animation:none;padding:.55rem .7rem;border-radius:14px;box-shadow:0 8px 20px -12px rgba(0,60,90,.35);background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;gap:.5rem}
   .hero-art .chip b{font-size:.95rem;line-height:1.15}
   .hero-art .chip small{font-size:.72rem}
