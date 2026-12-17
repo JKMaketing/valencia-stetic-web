@@ -334,6 +334,20 @@ dialog.modal[open]{animation:pop .45s var(--ease);display:flex;flex-direction:co
 
 /* Foto de equipo en portada */
 .hero-art .blob img{object-position:center 28%;transform:none}
+/* Portada móvil: foto limpia (sin tarjetas sobre los rostros) y datos debajo */
+.cart:not(.show){visibility:hidden;pointer-events:none}
+.cart{transition:transform .5s var(--ease),visibility 0s linear .5s}
+.cart.show{transition:transform .5s var(--ease),visibility 0s}
+@media(max-width:700px){
+  .hero-art{aspect-ratio:auto;max-width:360px;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .hero-art .blob{position:relative;inset:auto;grid-column:1/-1;aspect-ratio:4/5;animation:none;border-radius:38% 38% 30% 30%/26% 26% 20% 20%}
+  .hero-art .blob img{object-position:center 22%}
+  .hero-art .chip{position:static;animation:none;padding:.55rem .7rem;border-radius:14px;box-shadow:0 8px 20px -12px rgba(0,60,90,.35);background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;gap:.5rem}
+  .hero-art .chip b{font-size:.95rem;line-height:1.15}
+  .hero-art .chip small{font-size:.72rem}
+  .hero-art .chip.c3{grid-column:1/-1;justify-content:center}
+  .hero{padding-bottom:5.5rem}
+}
 /* Carruseles tipo slide: sin barra visible */
 .rail{scrollbar-width:none;-ms-overflow-style:none;scroll-padding-inline:1rem;overscroll-behavior-x:contain;cursor:grab}
 .rail::-webkit-scrollbar{display:none}
