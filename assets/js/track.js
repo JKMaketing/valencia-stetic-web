@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var C = window.VS_TRACK || {};
-  if (!C.ga && !C.aw && !C.meta) return;
+  if (!C.gtm && !C.ga && !C.aw && !C.meta) return;
 
   // evento interno → nombre en Google (ga), evento estándar de Meta (fb, std=true) o personalizado, y conversión de Ads
   var MAP = {
@@ -30,7 +30,13 @@
     p = p || {};
     var cur = p.value != null ? 'COP' : undefined;
     try {
-      if (window.gtag && (C.ga || C.aw)) {
+      if (C.gtm) {
+        // Con Tag Manager: se empuja el evento al dataLayer y el contenedor lo envía a GA4 (y a Ads cuando exista)
+        var dl = { event: m.ga, page_path: location.pathname };
+        for (var q in p) dl[q] = p[q];
+        if (cur) dl.currency = cur;
+        (window.dataLayer = window.dataLayer || []).push(dl);
+      } else if (window.gtag && (C.ga || C.aw)) {
         var g = { page_path: location.pathname };
         for (var k in p) g[k] = p[k];
         if (cur) g.currency = cur;

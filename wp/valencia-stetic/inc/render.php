@@ -41,7 +41,7 @@ function vs_val($k) {
 function vs_cfg($k) {
     $a = get_option('vs_ajustes', []);
     if (!is_array($a)) $a = [];
-    $def = ['wa' => '573145301120', 'api' => '', 'agenda' => '', 'cupos' => '3', 'ga' => '', 'aw' => '', 'awl_agenda' => '', 'awl_wa' => '', 'awl_diag' => '', 'meta' => ''];
+    $def = ['wa' => '573145301120', 'api' => '', 'agenda' => '', 'cupos' => '3', 'gtm' => '', 'ga' => '', 'aw' => '', 'awl_agenda' => '', 'awl_wa' => '', 'awl_diag' => '', 'meta' => ''];
     return (isset($a[$k]) && $a[$k] !== '') ? $a[$k] : (isset($def[$k]) ? $def[$k] : '');
 }
 

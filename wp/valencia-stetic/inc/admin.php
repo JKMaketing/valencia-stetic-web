@@ -256,6 +256,7 @@ function vs_page_ajustes() {
     $f = function ($id, $label, $hint, $ph) {
         echo '<div class="vs-row"><div><label for="' . $id . '">' . $label . '</label><span class="orig">' . $hint . '</span></div><div><input type="text" id="' . $id . '" name="' . $id . '" placeholder="' . esc_attr($ph) . '" value="' . esc_attr(vs_cfg($id)) . '"></div></div>';
     };
+    $f('gtm', 'Google Tag Manager (ID del contenedor)', 'Empieza por GTM-. Si se llena, Google Analytics y Ads se cargan desde Tag Manager (el ID G- queda de referencia).', 'GTM-XXXXXXX');
     $f('ga', 'Google Analytics (ID de medición)', 'Empieza por G-. Registra visitas y todas las acciones.', 'G-XXXXXXXXXX');
     $f('aw', 'Google Ads (ID de la cuenta)', 'Empieza por AW-. Solo cuando exista la cuenta de Google Ads.', 'AW-XXXXXXXXXX');
     $f('awl_agenda', 'Google Ads · etiqueta de conversión «Agendar»', 'La parte después de la barra en AW-123/ETIQUETA.', 'ETIQUETA');
@@ -276,6 +277,7 @@ add_action('admin_post_vs_save_ajustes', function () {
     $pick = function ($k, $re) { $v = isset($_POST[$k]) ? trim(wp_unslash($_POST[$k])) : ''; return preg_match($re, $v) ? $v : ''; };
     update_option('vs_ajustes', [
         'wa' => $wa, 'api' => $api, 'agenda' => $agenda, 'cupos' => (string) $cupos,
+        'gtm' => $pick('gtm', '/^GTM-[A-Z0-9]{4,12}$/'),
         'ga' => $pick('ga', '/^G-[A-Z0-9]{4,20}$/'),
         'aw' => $pick('aw', '/^AW-\d{6,14}$/'),
         'awl_agenda' => $pick('awl_agenda', '/^[A-Za-z0-9_-]{6,40}$/'),
