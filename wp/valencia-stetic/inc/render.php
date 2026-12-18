@@ -41,7 +41,7 @@ function vs_val($k) {
 function vs_cfg($k) {
     $a = get_option('vs_ajustes', []);
     if (!is_array($a)) $a = [];
-    $def = ['wa' => '573145301120', 'api' => ''];
+    $def = ['wa' => '573145301120', 'api' => '', 'agenda' => '', 'cupos' => '3'];
     return (isset($a[$k]) && $a[$k] !== '') ? $a[$k] : (isset($def[$k]) ? $def[$k] : '');
 }
 
@@ -250,6 +250,7 @@ add_action('wp_enqueue_scripts', function () {
     ];
     $inline = 'window.VS_ASSETS=' . wp_json_encode(VS_URI . '/assets/') . ';'
         . 'window.VS_API=' . wp_json_encode(untrailingslashit(vs_cfg('api'))) . ';'
+        . 'window.VS_AGENDA=' . wp_json_encode(vs_cfg('agenda') !== '' ? rest_url('vs/v1/disponibilidad') : '') . ';'
         . 'window.VS_CFG=' . wp_json_encode($cfg) . ';'
         . 'window.VS_SERVICIOS=' . wp_json_encode(vs_services(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . ';';
     wp_add_inline_script('vs-app', $inline, 'before');

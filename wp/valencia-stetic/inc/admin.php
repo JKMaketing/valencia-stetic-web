@@ -250,6 +250,8 @@ function vs_page_ajustes() {
     echo '<input type="hidden" name="action" value="vs_save_ajustes">';
     echo '<div class="vs-row"><div><label for="wa">WhatsApp de atención</label><span class="orig">Con indicativo y sin signos. Ej: 573145301120</span></div><div><input type="text" id="wa" name="wa" value="' . esc_attr(vs_cfg('wa')) . '"></div></div>';
     echo '<div class="vs-row"><div><label for="api">Servidor de agenda en línea</label><span class="orig">Déjalo vacío si aún no está activo. Si lo pones, la página de agendar muestra los horarios libres en tiempo real.</span></div><div><input type="url" id="api" name="api" placeholder="https://agenda.ejemplo.com" value="' . esc_attr(vs_cfg('api')) . '"></div></div>';
+    echo '<div class="vs-row"><div><label for="agenda">Enlace de la agenda de Google</label><span class="orig">Hace que la página de agendar muestre solo los horarios libres del Google Calendar de la estética. No confirma citas: la cita siempre se gestiona por WhatsApp. Déjalo vacío para mostrar horarios sugeridos.</span></div><div><input type="url" id="agenda" name="agenda" placeholder="https://script.google.com/macros/s/…/exec" value="' . esc_attr(vs_cfg('agenda')) . '"></div></div>';
+    echo '<div class="vs-row"><div><label for="cupos">Clientes que se atienden al mismo tiempo</label><span class="orig">Un horario deja de aparecer cuando ya hay esta cantidad de citas a esa hora en el calendario.</span></div><div><input type="number" min="1" max="20" id="cupos" name="cupos" value="' . esc_attr(vs_cfg('cupos')) . '"></div></div>';
     echo '<p><button class="button button-primary button-large" type="submit">Guardar ajustes</button></p></form></div>';
 }
 
@@ -258,7 +260,10 @@ add_action('admin_post_vs_save_ajustes', function () {
     check_admin_referer('vs_save_ajustes');
     $wa = isset($_POST['wa']) ? preg_replace('/\D/', '', wp_unslash($_POST['wa'])) : '';
     $api = isset($_POST['api']) ? esc_url_raw(trim(wp_unslash($_POST['api']))) : '';
-    update_option('vs_ajustes', ['wa' => $wa, 'api' => $api], true);
+    $agenda = isset($_POST['agenda']) ? esc_url_raw(trim(wp_unslash($_POST['agenda']))) : '';
+    if ($agenda !== '' && strpos($agenda, 'https://script.google.com/') !== 0) $agenda = '';
+    $cupos = isset($_POST['cupos']) ? max(1, min(20, (int) $_POST['cupos'])) : 3;
+    update_option('vs_ajustes', ['wa' => $wa, 'api' => $api, 'agenda' => $agenda, 'cupos' => (string) $cupos], true);
     vs_purge_cache();
     wp_safe_redirect(add_query_arg(['page' => 'vs-ajustes', 'saved' => 1], admin_url('admin.php')));
     exit;

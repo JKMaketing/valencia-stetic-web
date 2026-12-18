@@ -4,7 +4,8 @@
   const qs = new URLSearchParams(location.search).get('s');
   if (qs) VS.sel.set([...new Set([...VS.sel.get(), ...qs.split(',')])].filter(VS.byId));
   const API = String(window.VS_API || '').replace(/\/+$/, ''), LIVE = !!API;
-  let day = null, slot = null, filt = '', liveDays = null, liveSlots = [];
+  const AGENDA = String(window.VS_AGENDA || ''); // Google Calendar (solo lectura): oculta horarios ocupados, no confirma citas
+  let day = null, slot = null, filt = '', liveDays = null, liveSlots = [], busy = null;
   const stepEls = ['#st1', '#st2', '#form'].map(x => $(x));
   function step(n) {
     stepEls.forEach((el, i) => { el.hidden = i !== n - 1; });
@@ -17,6 +18,12 @@
   const idsQ = () => encodeURIComponent(VS.sel.get().join(','));
   async function loadDays() {
     const note = $('#liveNote');
+    if (!LIVE && AGENDA) {
+      note.className = 'live'; note.innerHTML = '<i></i> Horarios según nuestra agenda · una asesora confirma tu cita'; $('#days').innerHTML = '<p style="font-size:.9rem">Buscando días disponibles…</p>';
+      try { const r = await fetch(AGENDA, { cache: 'no-store' }); const j = await r.json(); busy = j && j.ok ? j : null; } catch { busy = null; }
+      if (!busy) { note.className = 'live off'; note.textContent = 'Horarios sugeridos · una asesora confirma tu cita'; }
+      drawDays(); return;
+    }
     if (!LIVE) { note.className = 'live off'; note.innerHTML = 'Horarios sugeridos · una asesora confirma tu cita'; drawDays(); return; }
     note.className = 'live'; note.innerHTML = '<i></i> Disponibilidad en tiempo real'; $('#days').innerHTML = '<p style="font-size:.9rem">Buscando días disponibles…</p>';
     try { const r = await apiGet('/api/publico/disponibilidad?servicios=' + idsQ()); liveDays = new Map(r.dias.map(d => [d.fecha, d.cupos])); drawDays(); if (!r.dias.length) $('#slotsBox').innerHTML = '<p>No hay horarios libres en los próximos días. <a href="' + VS.waLink('Hola, quiero agendar y no veo horarios disponibles.') + '">Escríbenos por WhatsApp</a> y lo resolvemos.</p>'; }
@@ -56,7 +63,16 @@
     const toM = t => { const [a, b] = t.split(':').map(Number); return a * 60 + b; };
     const out = [], end = toM(h[1]), dur = totalMin(), nowM = ahora.getHours() * 60 + ahora.getMinutes();
     const same = VS.iso(d) === VS.iso(ahora);
-    for (let m = toM(h[0]); m + Math.min(dur, 120) <= end; m += 30) { if (same && m < nowM + 120) continue; out.push(m); }
+    const b = (busy && busy.dias && busy.dias[VS.iso(d)]) || [], cap = busy ? busy.cap : 3;
+    if (b.some(x => x[2])) return []; // día bloqueado (evento de todo el día en el calendario)
+    for (let m = toM(h[0]); m + Math.min(dur, 120) <= end; m += 30) {
+      if (same && m < nowM + 120) continue;
+      if (busy) { // máximo de citas simultáneas dentro de la franja [m, m+dur)
+        const e = Math.min(m + dur, end), pts = [m, ...b.map(x => x[0]).filter(t => t > m && t < e)];
+        if (pts.some(t => b.filter(x => x[0] <= t && t < x[1]).length >= cap)) continue;
+      }
+      out.push(m);
+    }
     return out;
   }
   const fmt = m => { let h = Math.floor(m / 60), mm = m % 60; const ap = h >= 12 ? 'p. m.' : 'a. m.'; h = h % 12 || 12; return `${h}:${String(mm).padStart(2, '0')} ${ap}`; };
@@ -69,7 +85,7 @@
   function drawSlots() {
     const box = $('#slotsBox'); if (!day) return;
     const d = days.find(x => VS.iso(x) === day); const l = (LIVE && liveDays) ? liveSlots : slotsFor(d);
-    box.innerHTML = `<p style="font-size:.9rem;margin:.2rem 0 .8rem">Horarios ${LIVE && liveDays ? 'libres' : 'sugeridos'} para <strong>${d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' })}</strong>.${LIVE && liveDays ? '' : ' La asesora confirma disponibilidad real.'}</p><div class="slots" role="group" aria-label="Elige una hora">${l.length ? '' : '<p>Ya no quedan horarios este día. Prueba otro.</p>'}${l.map(m => `<button type="button" class="slot" data-m="${m}" aria-pressed="${slot === m}">${fmt(m)}</button>`).join('')}</div>`;
+    box.innerHTML = `<p style="font-size:.9rem;margin:.2rem 0 .8rem">Horarios ${(LIVE && liveDays) || busy ? 'libres' : 'sugeridos'} para <strong>${d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' })}</strong>.${LIVE && liveDays ? '' : busy ? ' Tu cita queda confirmada cuando la asesora te responda por WhatsApp.' : ' La asesora confirma disponibilidad real.'}</p><div class="slots" role="group" aria-label="Elige una hora">${l.length ? '' : '<p>Ya no quedan horarios este día. Prueba otro.</p>'}${l.map(m => `<button type="button" class="slot" data-m="${m}" aria-pressed="${slot === m}">${fmt(m)}</button>`).join('')}</div>`;
   }
   $('#days').addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; day = b.dataset.d; slot = null; drawDays(); loadSlots(day); drawSum(); });
   $('#slotsBox').addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; slot = +b.dataset.m; drawSlots(); drawSum(); setTimeout(() => step(3), 280); });
