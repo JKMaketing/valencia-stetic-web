@@ -6,6 +6,8 @@
   const API = String(window.VS_API || '').replace(/\/+$/, ''), LIVE = !!API;
   const AGENDA = String(window.VS_AGENDA || ''); // Google Calendar (solo lectura): oculta horarios ocupados, no confirma citas
   let day = null, slot = null, filt = '', liveDays = null, liveSlots = [], busy = null;
+  const tk = (e, p) => { try { window.vsTrack && window.vsTrack(e, p); } catch { } };
+  const valor = () => VS.sel.get().map(VS.byId).reduce((a, s) => a + (s.p || 0), 0) || undefined;
   const stepEls = ['#st1', '#st2', '#form'].map(x => $(x));
   function step(n) {
     stepEls.forEach((el, i) => { el.hidden = i !== n - 1; });
@@ -88,9 +90,9 @@
     box.innerHTML = `<p style="font-size:.9rem;margin:.2rem 0 .8rem">Horarios ${(LIVE && liveDays) || busy ? 'libres' : 'sugeridos'} para <strong>${d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' })}</strong>.${LIVE && liveDays ? '' : busy ? ' Tu cita queda confirmada cuando la asesora te responda por WhatsApp.' : ' La asesora confirma disponibilidad real.'}</p><div class="slots" role="group" aria-label="Elige una hora">${l.length ? '' : '<p>Ya no quedan horarios este día. Prueba otro.</p>'}${l.map(m => `<button type="button" class="slot" data-m="${m}" aria-pressed="${slot === m}">${fmt(m)}</button>`).join('')}</div>`;
   }
   $('#days').addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; day = b.dataset.d; slot = null; drawDays(); loadSlots(day); drawSum(); });
-  $('#slotsBox').addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; slot = +b.dataset.m; drawSlots(); drawSum(); setTimeout(() => step(3), 280); });
+  $('#slotsBox').addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; slot = +b.dataset.m; tk('agenda_horario', { hora: fmt(slot) }); drawSlots(); drawSum(); setTimeout(() => step(3), 280); });
 
-  $('#go2').addEventListener('click', () => { if (!VS.sel.get().length) { $('#e-sel').textContent = 'Elige al menos un tratamiento para ver horarios.'; return; } $('#e-sel').textContent = ''; step(2); });
+  $('#go2').addEventListener('click', () => { if (!VS.sel.get().length) { $('#e-sel').textContent = 'Elige al menos un tratamiento para ver horarios.'; return; } $('#e-sel').textContent = ''; tk('agenda_inicio', { value: valor(), servicios: VS.sel.get().length }); step(2); });
   function drawChosen() { const d = days.find(x => VS.iso(x) === day); $('#chosen').innerHTML = `<strong>${VS.sel.get().map(VS.byId).map(s => VS.esc(s.nc || s.n)).join(' + ')}</strong><br>${d ? d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }) : ''} · ${slot != null ? fmt(slot) : ''}`;
     $('#sendTxt').textContent = LIVE ? 'Confirmar mi cita' : 'Confirmar por WhatsApp'; $('#sendNote').textContent = LIVE ? 'Tu cita queda reservada al instante y te enviamos la confirmación por WhatsApp.' : 'Se abrirá WhatsApp con tu mensaje listo. Tu cita queda confirmada cuando la asesora te responda.'; }
 
@@ -150,6 +152,7 @@
     return URL.createObjectURL(new Blob([t], { type: 'text/calendar' }));
   }
   function done(nombre, items, d, link, x = {}) {
+    tk('agenda_enviada', { value: valor(), item_name: items.map(s => s.nc || s.n).join(' + '), modo: x.live ? 'directa' : 'whatsapp' });
     $('#bookRoot').hidden = true; const box = $('#doneBox'); box.hidden = false;
     box.innerHTML = `<div class="panel done" style="max-width:640px;margin:0 auto"><div class="big">${VS.icon('check')}</div>
       <h2>¡Listo, ${VS.esc(nombre)}!</h2>${x.live ? `<p><strong>Tu cita quedó reservada.</strong> Código <b>${VS.esc(x.codigo || '')}</b>. Te enviamos la confirmación por WhatsApp.${x.revisar ? ' Una asesora revisará tu caso antes de tu visita.' : ''}</p>` : '<p>Tu solicitud está lista. Si WhatsApp no se abrió, toca el botón. <strong>Tu cita queda confirmada cuando la asesora te responda.</strong></p>'}

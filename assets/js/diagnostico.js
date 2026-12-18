@@ -102,6 +102,7 @@
     return { safe: all.filter(x => !rx(x.s)), held: all.filter(x => rx(x.s)), conflicts };
   }
 
+  function tk(e, p) { try { window.vsTrack && window.vsTrack(e, p); } catch { } }
   function result() {
     const { safe, held, conflicts } = recommend();
     const [main, ...rest] = safe; const alts = rest.slice(0, 2);
@@ -128,6 +129,7 @@
     const bookBtn = main ? `<a class="btn ${conflicts.length ? 'ghost' : ''}" id="goBook" href="${root}reservar/">Agendar mi cita ${VS.icon('arrow')}</a>` : '';
     h += `<div class="cta-row" style="margin-top:1.6rem">${conflicts.length ? waBtn + bookBtn : bookBtn + waBtn}<button class="btn ghost" data-restart type="button">Empezar de nuevo</button></div>
       <p class="note" style="margin-top:1.2rem">Orientación general basada en el catálogo de Valencia Stetic; no es diagnóstico médico. La asesora confirma contigo valor final, duración y condiciones.</p></div>`;
+    tk('diag_completo', { area: st.area, item_name: main ? main.s.n : 'asesora' });
     el.innerHTML = h;
     el.querySelector('#goBook')?.addEventListener('click', () => VS.sel.set([main, ...alts.slice(0, 0)].filter(Boolean).map(x => x.s.id)));
     VS.reveal(el); el.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -135,10 +137,10 @@
 
   el.addEventListener('click', e => {
     const t = e.target;
-    if (t.closest('[data-start]')) { st.step = 1; return render(); }
+    if (t.closest('[data-start]')) { st.step = 1; tk('diag_inicio'); return render(); }
     if (t.closest('[data-restart]')) { Object.assign(st, { step: 1, area: null, con: [], exp: null, flags: [], rit: null }); return render(); }
     if (t.closest('[data-back]')) { st.step = Math.max(0, st.step - 1); return render(); }
-    if (t.closest('[data-next]')) { st.step++; return render(); }
+    if (t.closest('[data-next]')) { st.step++; tk('diag_paso', { paso: st.step }); return render(); }
     const o = t.closest('.opt'); if (!o) return;
     const k = o.dataset.k, s = st.step;
     if (s === 1) { if (st.area !== k) { st.area = k; st.con = []; } }

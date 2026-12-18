@@ -252,6 +252,16 @@ function vs_page_ajustes() {
     echo '<div class="vs-row"><div><label for="api">Servidor de agenda en línea</label><span class="orig">Déjalo vacío si aún no está activo. Si lo pones, la página de agendar muestra los horarios libres en tiempo real.</span></div><div><input type="url" id="api" name="api" placeholder="https://agenda.ejemplo.com" value="' . esc_attr(vs_cfg('api')) . '"></div></div>';
     echo '<div class="vs-row"><div><label for="agenda">Enlace de la agenda de Google</label><span class="orig">Hace que la página de agendar muestre solo los horarios libres del Google Calendar de la estética. No confirma citas: la cita siempre se gestiona por WhatsApp. Déjalo vacío para mostrar horarios sugeridos.</span></div><div><input type="url" id="agenda" name="agenda" placeholder="https://script.google.com/macros/s/…/exec" value="' . esc_attr(vs_cfg('agenda')) . '"></div></div>';
     echo '<div class="vs-row"><div><label for="cupos">Clientes que se atienden al mismo tiempo</label><span class="orig">Un horario deja de aparecer cuando ya hay esta cantidad de citas a esa hora en el calendario.</span></div><div><input type="number" min="1" max="20" id="cupos" name="cupos" value="' . esc_attr(vs_cfg('cupos')) . '"></div></div>';
+    echo '<h2 style="margin-top:2rem">Medición y anuncios</h2><p class="description">Registra cada acción de la web (agendar, WhatsApp, pre-diagnóstico, mapa) para medir y optimizar campañas. Deja vacío lo que aún no uses; sin datos no se carga ninguna etiqueta. Las visitas de quien está con sesión iniciada en el panel no se cuentan.</p>';
+    $f = function ($id, $label, $hint, $ph) {
+        echo '<div class="vs-row"><div><label for="' . $id . '">' . $label . '</label><span class="orig">' . $hint . '</span></div><div><input type="text" id="' . $id . '" name="' . $id . '" placeholder="' . esc_attr($ph) . '" value="' . esc_attr(vs_cfg($id)) . '"></div></div>';
+    };
+    $f('ga', 'Google Analytics (ID de medición)', 'Empieza por G-. Registra visitas y todas las acciones.', 'G-XXXXXXXXXX');
+    $f('aw', 'Google Ads (ID de la cuenta)', 'Empieza por AW-. Solo cuando exista la cuenta de Google Ads.', 'AW-XXXXXXXXXX');
+    $f('awl_agenda', 'Google Ads · etiqueta de conversión «Agendar»', 'La parte después de la barra en AW-123/ETIQUETA.', 'ETIQUETA');
+    $f('awl_wa', 'Google Ads · etiqueta de conversión «WhatsApp»', 'Se dispara al tocar cualquier botón de WhatsApp.', 'ETIQUETA');
+    $f('awl_diag', 'Google Ads · etiqueta de conversión «Pre-diagnóstico»', 'Se dispara cuando la persona termina el pre-diagnóstico.', 'ETIQUETA');
+    $f('meta', 'Meta (ID del píxel)', 'Solo números. Registra PageView, Contacto, Agenda y Pre-diagnóstico.', '1234567890');
     echo '<p><button class="button button-primary button-large" type="submit">Guardar ajustes</button></p></form></div>';
 }
 
@@ -263,7 +273,16 @@ add_action('admin_post_vs_save_ajustes', function () {
     $agenda = isset($_POST['agenda']) ? esc_url_raw(trim(wp_unslash($_POST['agenda']))) : '';
     if ($agenda !== '' && strpos($agenda, 'https://script.google.com/') !== 0) $agenda = '';
     $cupos = isset($_POST['cupos']) ? max(1, min(20, (int) $_POST['cupos'])) : 3;
-    update_option('vs_ajustes', ['wa' => $wa, 'api' => $api, 'agenda' => $agenda, 'cupos' => (string) $cupos], true);
+    $pick = function ($k, $re) { $v = isset($_POST[$k]) ? trim(wp_unslash($_POST[$k])) : ''; return preg_match($re, $v) ? $v : ''; };
+    update_option('vs_ajustes', [
+        'wa' => $wa, 'api' => $api, 'agenda' => $agenda, 'cupos' => (string) $cupos,
+        'ga' => $pick('ga', '/^G-[A-Z0-9]{4,20}$/'),
+        'aw' => $pick('aw', '/^AW-\d{6,14}$/'),
+        'awl_agenda' => $pick('awl_agenda', '/^[A-Za-z0-9_-]{6,40}$/'),
+        'awl_wa' => $pick('awl_wa', '/^[A-Za-z0-9_-]{6,40}$/'),
+        'awl_diag' => $pick('awl_diag', '/^[A-Za-z0-9_-]{6,40}$/'),
+        'meta' => $pick('meta', '/^\d{6,20}$/'),
+    ], true);
     vs_purge_cache();
     wp_safe_redirect(add_query_arg(['page' => 'vs-ajustes', 'saved' => 1], admin_url('admin.php')));
     exit;
